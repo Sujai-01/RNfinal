@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dr. Rigved Nittala — Surgical Oncologist, Hyderabad</title>
+<meta name="description" content="Complex cancer needs simple solutions. Dr. Rigved Nittala, MCh Surgical Oncologist and Director of Oncology Services at Medicover Hospitals Hyderabad.">
+<meta name="theme-color" content="#1B5E4B">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ── STORY HERO ── */
+.story-hero{height:420vh;position:relative}
+.story-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.spot-dim{position:absolute;inset:0;background:var(--navy);z-index:1}
+.spot-bright{position:absolute;inset:0;z-index:2;background:linear-gradient(135deg,#0a1f12,#12332000);
+  background:radial-gradient(ellipse 60% 70% at var(--mx,50%) var(--my,42%),#163d25 0%,#0d2018 50%,transparent 100%);
+  opacity:1;transition:opacity .1s}
+.glow-orb{position:absolute;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,rgba(76,175,133,.9),transparent 70%);
+  pointer-events:none;z-index:3;transform:translate(-50%,-50%);filter:blur(3px);transition:opacity .3s}
+.pin-bg{position:absolute;top:50%;left:50%;width:900px;height:900px;border-radius:50%;
+  background:radial-gradient(circle,rgba(76,175,133,.15) 0%,transparent 70%);
+  transform:translate(-50%,-50%) scale(0);z-index:1;pointer-events:none}
+
+/* Medical floating icons */
+.bg-icons{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.fi{position:absolute;opacity:.18;animation:fdrift 20s ease-in-out infinite}
+.fi svg{width:100%;height:100%;stroke:var(--green-light);fill:none;stroke-width:1.4}
+.fi-dna{width:80px;height:130px;top:8%;right:8%;animation-duration:24s}
+.fi-cell1{width:55px;height:55px;top:60%;right:16%;animation-duration:18s;animation-delay:-4s}
+.fi-cell2{width:38px;height:38px;top:22%;right:28%;animation-duration:15s;animation-delay:-8s}
+.fi-mol{width:65px;height:65px;top:72%;right:5%;animation-duration:22s;animation-delay:-6s}
+.fi-cross{width:44px;height:44px;top:40%;right:40%;animation-duration:28s;animation-delay:-12s;opacity:.1}
+@keyframes fdrift{
+  0%{transform:translate(0,0) rotate(0deg)}
+  20%{transform:translate(-10px,14px) rotate(5deg)}
+  50%{transform:translate(8px,-12px) rotate(-4deg)}
+  80%{transform:translate(-14px,-8px) rotate(3deg)}
+  100%{transform:translate(0,0) rotate(0deg)}
+}
+@media(prefers-reduced-motion:reduce){.fi{animation:none}}
+
+/* ECG */
+.ecg-wrap{position:absolute;bottom:5%;left:0;right:0;height:56px;opacity:.22;overflow:hidden;z-index:2}
+.ecg-track{position:absolute;top:0;left:0;height:56px;width:200%;animation:ecgScroll 8s linear infinite}
+.ecg-track svg{height:56px;width:100%;display:block}
+@keyframes ecgScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ecg-track{animation:none}}
+
+/* Beats */
+.beat{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px;opacity:0;pointer-events:none}
+.beat.b-active{opacity:1;pointer-events:auto}
+#beat1{opacity:1}
+.beat-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(76,175,133,.18);border:1px solid rgba(76,175,133,.4);padding:9px 18px;border-radius:30px;font-size:13px;font-weight:700;color:rgba(255,255,255,.9);letter-spacing:.04em;margin-bottom:22px;font-family:var(--sans)}
+.beat-h1{font-family:var(--serif);font-size:clamp(38px,7vw,72px);font-weight:900;color:white;line-height:1.05;margin-bottom:18px}
+.beat-h1 .l{display:block;overflow:hidden}
+.beat-h1 .l span{display:block;transform:translateY(110%);opacity:0}
+.beat-h1 em{color:var(--green-light)}
+.beat-desc{font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.7);max-width:560px;margin:0 auto 28px;line-height:1.8}
+.big-num{font-family:var(--serif);font-size:clamp(90px,17vw,180px);font-weight:900;color:var(--green-light);line-height:1;margin-bottom:10px}
+.beat-stat-h{font-family:var(--serif);font-size:clamp(22px,3.5vw,36px);color:white;margin-bottom:12px}
+.beat-stat-p{font-size:clamp(15px,1.8vw,17px);color:rgba(255,255,255,.65);max-width:460px;line-height:1.75}
+.beat4-doc{display:flex;align-items:center;gap:16px;background:white;padding:16px 22px;border-radius:var(--radius-lg);margin-bottom:18px;width:fit-content}
+.beat4-doc img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--green);flex-shrink:0}
+.beat4-doc-name{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--navy)}
+.beat4-doc-role{font-size:12px;color:var(--grey-text)}
+.beat4-h{font-family:var(--serif);font-size:clamp(32px,5vw,54px);font-weight:900;color:white;margin-bottom:22px}
+.beat4-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.scroll-hint{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.4);margin-top:10px;animation:hintBounce 2s ease-in-out infinite}
+.scroll-hint .dot{width:6px;height:6px;background:var(--green-light);border-radius:50%;animation:pulse 2s infinite}
+@keyframes hintBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* Story progress dots */
+.story-dots{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+.s-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .4s}
+.s-dot.active{background:var(--green-light);width:24px;border-radius:4px}
+
+/* Rest of page */
+.info-strip{padding:64px 24px;background:var(--white)}
+.info-cards{display:flex;flex-direction:column;gap:18px;max-width:1100px;margin:0 auto}
+.info-card{border-radius:var(--radius-lg);padding:32px;transition:transform .3s,box-shadow .3s}
+.info-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.info-card.grey{background:var(--pastel-grey)}
+.info-card.green{background:var(--pastel-green)}
+.info-card.navy{background:var(--pastel-navy)}
+.info-card h4{margin-bottom:10px}
+.info-card p{font-size:16px}
+
+.stats-band{background:var(--white);padding:0 24px 72px}
+.stats-card{background:var(--white);border:2px solid var(--border);border-radius:40px;padding:40px 24px;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:28px;text-align:center;box-shadow:var(--shadow)}
+
+.about-strip{background:var(--off-white);padding:72px 24px}
+.about-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.about-photo img{width:100%;max-width:420px;border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);object-fit:cover;object-position:top}
+
+.services{background:var(--white);padding:72px 24px}
+.svc-grid{display:grid;grid-template-columns:1fr;gap:20px;max-width:1100px;margin:36px auto 0}
+.service-card{padding:32px;border-radius:var(--radius-lg);transition:all .3s;cursor:default}
+.service-card:nth-child(3n+1){background:var(--pastel-grey)}
+.service-card:nth-child(3n+2){background:var(--pastel-green)}
+.service-card:nth-child(3n+3){background:var(--pastel-navy)}
+.service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.svc-icon{width:56px;height:56px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
+.svc-title{font-family:var(--serif);font-size:21px;font-weight:700;margin-bottom:10px}
+.svc-desc{font-size:15px;line-height:1.75;color:var(--grey-text)}
+
+.pillars{background:var(--green);padding:72px 24px}
+.pillars-inner{max-width:1100px;margin:0 auto}
+.pillars-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:40px}
+.pillar{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius-lg);padding:32px;transition:background .3s}
+.pillar:hover{background:rgba(255,255,255,.18)}
+.pillar-num{font-family:var(--serif);font-size:44px;font-weight:900;color:rgba(255,255,255,.18);line-height:1;margin-bottom:12px}
+.pillar h4{color:white;margin-bottom:10px;font-size:21px}
+.pillar p{color:rgba(255,255,255,.75);font-size:15px;line-height:1.8}
+
+.blog-sec{background:var(--off-white);padding:72px 24px}
+.blog-grid{display:grid;grid-template-columns:1fr;gap:20px;max-width:1100px;margin:36px auto 0}
+.blog-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;text-decoration:none;color:var(--text);transition:all .3s;display:block;position:relative}
+.blog-card:hover{box-shadow:var(--shadow);transform:translateY(-4px);border-color:var(--green-light)}
+.blog-body{padding:28px}
+.blog-cat{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.blog-title{font-family:var(--serif);font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.3}
+.blog-exc{font-size:15px;line-height:1.75;color:var(--grey-text);margin-bottom:16px}
+.blog-ft{display:flex;align-items:center;justify-content:space-between}
+.blog-meta{font-size:13px;color:#aaa}
+.blog-read{font-size:14px;font-weight:700;color:var(--green)}
+.blog-card .preview-pop{display:none;position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);width:280px;background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-lg);z-index:50;pointer-events:none}
+.blog-card .preview-pop::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:9px solid transparent;border-top-color:var(--border)}
+.blog-card .preview-pop::before{content:'';position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);border:9px solid transparent;border-top-color:white;z-index:1}
+.blog-card:hover .preview-pop{display:block}
+.preview-pop-cat{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.preview-pop-title{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.35}
+.preview-pop-exc{font-size:13px;color:var(--grey-text);line-height:1.6}
+
+.location-sec{background:var(--white);padding:72px 24px}
+.loc-inner{max-width:1100px;margin:0 auto}
+.loc-grid{display:grid;grid-template-columns:1fr;gap:32px;margin-top:36px}
+.loc-card{background:var(--pastel-grey);border-radius:var(--radius-xl);overflow:hidden}
+.loc-card-map iframe{width:100%;height:240px;border:0;display:block}
+.loc-card-info{padding:24px}
+.loc-card-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:white;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:12px}
+.loc-card h4{margin-bottom:8px;font-size:19px}
+.loc-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.loc-ico{width:36px;height:36px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.loc-lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--grey-text);margin-bottom:2px}
+.loc-val{font-size:15px;color:var(--text)}
+.loc-actions{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+
+.cta-band{background:var(--navy);padding:80px 24px;text-align:center}
+.cta-band h2{color:white;margin-bottom:14px}
+.cta-band h2 em{color:var(--green-light)}
+.cta-band .lead{color:rgba(255,255,255,.75);max-width:580px;margin:0 auto 36px}
+.cta-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+@media(min-width:768px){
+  .story-hero{height:400vh}
+  .info-cards{flex-direction:row}
+  .stats-card{grid-template-columns:repeat(4,1fr)}
+  .about-inner{flex-direction:row;align-items:center;gap:64px}
+  .about-photo{flex-shrink:0;width:380px}
+  .svc-grid{grid-template-columns:repeat(3,1fr)}
+  .pillars-grid{grid-template-columns:repeat(3,1fr)}
+  .blog-grid{grid-template-columns:repeat(2,1fr)}
+  .loc-grid{grid-template-columns:1fr 1fr}
+  .info-strip{padding:80px 52px}
+  .stats-band{padding:0 52px 90px}
+  .about-strip{padding:100px 52px}
+  .services{padding:100px 52px}
+  .pillars{padding:100px 52px}
+  .blog-sec{padding:100px 52px}
+  .location-sec{padding:100px 52px}
+  .cta-band{padding:110px 52px}
+}
+</style>
+</head>
+<body>
+<div class="c-dot"></div><div class="c-ring"></div>
+<div id="loading-screen">
+  <div class="loading-pulse"></div>
+  <div class="loading-name" id="loadingName">Dr. Rigved Nittala</div>
+  <div class="loading-sub" id="loadingSub">Surgical Oncologist · Hyderabad</div>
+  <div class="loading-bar-wrap"><div class="loading-bar" id="loadingBar"></div></div>
+</div>
+<script>
+(function(){
+  const ls = document.getElementById('loading-screen');
+  const name = document.getElementById('loadingName');
+  const sub = document.getElementById('loadingSub');
+  const bar = document.getElementById('loadingBar');
+  setTimeout(() => { name.classList.add('show'); sub.classList.add('show'); }, 200);
+  setTimeout(() => { bar.classList.add('fill'); }, 300);
+  setTimeout(() => { ls.classList.add('done'); }, 2200);
+})();
+</script>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <div class="sidebar-logo">Dr. Rigved Nittala<small>Surgical Oncologist</small></div>
+    <button class="sidebar-close" onclick="closeSidebar()">&#10005;</button>
+  </div>
+  <nav class="sidebar-nav">    <a href="index.html" class="s-link active">
+      <div class="s-link-icon">🏠</div>
+      <div><div class="s-link-label">Home</div><div class="s-link-desc">Back to homepage</div></div>
+    </a>
+    <a href="about.html" class="s-link">
+      <div class="s-link-icon">👨‍⚕️</div>
+      <div><div class="s-link-label">About</div><div class="s-link-desc">Background & credentials</div></div>
+    </a>
+    <a href="research.html" class="s-link">
+      <div class="s-link-icon">🔬</div>
+      <div><div class="s-link-label">Research</div><div class="s-link-desc">24 publications</div></div>
+    </a>
+    <a href="faq.html" class="s-link">
+      <div class="s-link-icon">💬</div>
+      <div><div class="s-link-label">FAQ</div><div class="s-link-desc">Patient questions answered</div></div>
+    </a>
+    <a href="blog.html" class="s-link">
+      <div class="s-link-icon">📝</div>
+      <div><div class="s-link-label">Blog</div><div class="s-link-desc">Cancer care articles</div></div>
+    </a>
+    <a href="gallery.html" class="s-link">
+      <div class="s-link-icon">🖼️</div>
+      <div><div class="s-link-label">Gallery</div><div class="s-link-desc">Photos & events</div></div>
+    </a></nav>
+  <div class="sidebar-foot">
+    <div class="sidebar-foot-title">Contact</div>
+    <div class="sidebar-contacts">
+      <a href="tel:+917266969555">📞 +91 726 6969 555</a>
+      <a href="mailto:DrRigved@DrRigved.com">✉️ DrRigved@DrRigved.com</a>
+      <a href="https://wa.me/917266969555" target="_blank">💬 WhatsApp</a>
+    </div>
+  </div>
+</aside>
+<div class="panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
+<div class="panel" id="bookPanel">
+  <div class="panel-handle"></div>
+  <div class="panel-head"><div class="panel-title">Book a Consultation</div><div class="panel-sub">We will get back within 24 hours</div></div>
+  <div class="panel-body">
+    <div class="fg-row">
+      <div class="fg"><label>Name</label><input type="text" id="bname" placeholder="Your full name"></div>
+      <div class="fg"><label>Phone</label><input type="tel" id="bphone" placeholder="+91 XXXXX XXXXX"></div>
+    </div>
+    <div class="fg"><label>Email</label><input type="email" id="bemail" placeholder="your@email.com"></div>
+    <div class="fg"><label>Consultation Type</label>
+      <select id="btype"><option value="">Select...</option>
+        <option>First Consultation</option><option>Second Opinion on Diagnosis</option>
+        <option>Second Opinion on Treatment</option><option>Post-Surgery Follow-Up</option>
+      </select>
+    </div>
+    <div class="fg"><label>Message</label><textarea id="bmsg" placeholder="Briefly describe your situation..."></textarea></div>
+    <a href="https://wa.me/917266969555" target="_blank" class="btn btn-full" style="background:#25D366;color:white;margin-bottom:12px">💬 WhatsApp Us Instead</a>
+    <button class="btn btn-green btn-full" onclick="sendBook()">Send Message</button>
+  </div>
+</div>
+<nav class="main-nav" id="mainNav">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="hamburger" onclick="openSidebar()" aria-label="Menu"><span></span><span></span><span></span></button>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M8 12h8M12 8v8"/></svg></div>
+      <div class="nav-logo-text">Dr. Rigved Nittala<small>Surgical Oncologist</small></div>
+    </a>
+  </div>
+  <div class="nav-right">
+    <div class="lang-wrap">
+      <button class="lang-btn" onclick="toggleLang()">🌐 <span id="langLabel">EN</span></button>
+      <div class="lang-menu" id="langMenu">
+        <div class="lang-opt active" data-lang="en" onclick="setLang('en','EN')">🇬🇧 English</div>
+        <div class="lang-opt" data-lang="te" onclick="setLang('te','TE')">🇮🇳 తెలుగు</div>
+        <div class="lang-opt" data-lang="hi" onclick="setLang('hi','HI')">🇮🇳 हिंदी</div>
+      </div>
+    </div>
+    <button class="nav-book" onclick="openBook()" data-t="nav_book">📅 Book</button>
+  </div>
+</nav>
+<div class="page-wrap" style="padding-top:0">
+
+<!-- STORY HERO -->
+<section class="story-hero" id="storyHero">
+<div class="story-stage" id="storyStage">
+  <div class="spot-dim"></div>
+  <div class="spot-bright" id="spotBright"></div>
+  <div class="glow-orb" id="glowOrb"></div>
+  <div class="pin-bg" id="pinBg"></div>
+
+  <!-- Floating medical icons -->
+  <div class="bg-icons" id="bgIcons">
+    <div class="fi fi-dna"><svg viewBox="0 0 60 100"><path d="M10 5C10 20,50 20,50 35C50 50,10 50,10 65C10 80,50 80,50 95" stroke-linecap="round"/><path d="M50 5C50 20,10 20,10 35C10 50,50 50,50 65C50 80,10 80,10 95" stroke-linecap="round"/><line x1="14" y1="10" x2="46" y2="10"/><line x1="20" y1="22" x2="40" y2="22"/><line x1="14" y1="35" x2="46" y2="35"/><line x1="20" y1="48" x2="40" y2="48"/><line x1="14" y1="65" x2="46" y2="65"/><line x1="20" y1="78" x2="40" y2="78"/><line x1="14" y1="91" x2="46" y2="91"/></svg></div>
+    <div class="fi fi-cell1"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="10"/><circle cx="18" cy="20" r="3"/><circle cx="42" cy="38" r="3"/><circle cx="40" cy="16" r="2"/></svg></div>
+    <div class="fi fi-cell2"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="9"/><circle cx="20" cy="38" r="2.5"/></svg></div>
+    <div class="fi fi-mol"><svg viewBox="0 0 70 70"><line x1="35" y1="35" x2="15" y2="15"/><line x1="35" y1="35" x2="55" y2="15"/><line x1="35" y1="35" x2="15" y2="55"/><line x1="35" y1="35" x2="55" y2="55"/><circle cx="35" cy="35" r="7"/><circle cx="15" cy="15" r="5"/><circle cx="55" cy="15" r="5"/><circle cx="15" cy="55" r="5"/><circle cx="55" cy="55" r="5"/></svg></div>
+    <div class="fi fi-cross"><svg viewBox="0 0 50 50"><line x1="25" y1="5" x2="25" y2="45"/><line x1="5" y1="25" x2="45" y2="25"/></svg></div>
+  </div>
+
+  <!-- ECG -->
+  <div class="ecg-wrap"><div class="ecg-track"><svg viewBox="0 0 600 56" preserveAspectRatio="none"><polyline points="0,28 40,28 55,28 65,7 75,50 85,28 100,28 140,28 155,28 165,7 175,50 185,28 200,28 240,28 255,28 265,7 275,50 285,28 300,28" fill="none" stroke="#4CAF85" stroke-width="2.5"/><polyline points="300,28 340,28 355,28 365,7 375,50 385,28 400,28 440,28 455,28 465,7 475,50 485,28 500,28 540,28 555,28 565,7 575,50 585,28 600,28" fill="none" stroke="#4CAF85" stroke-width="2.5"/></svg></div></div>
+
+  <!-- BEAT 1: Spotlight intro -->
+  <div class="beat" id="beat1">
+    <div class="beat-badge"><span class="status-dot"></span><span data-t="hero_badge">Accepting Patients · Medicover Hospitals, Hyderabad</span></div>
+    <h1 class="beat-h1"><span class="l"><span data-t="hero_h1_1"><em>Complex Cancers</em></span></span><span class="l"><span data-t="hero_h1_2">Need Simple Solutions</span></span></h1>
+    <p class="beat-desc" data-t="hero_desc">Get started on a path to health with a cancer consultation or explore second opinions on cancer care with Dr Rigved.</p>
+    <div class="scroll-hint"><span class="dot"></span>Scroll to continue</div>
+  </div>
+
+  <!-- BEAT 2: 15+ years -->
+  <div class="beat" id="beat2">
+    <div class="big-num" id="bigNum2">15+</div>
+    <h2 class="beat-stat-h" data-t="beat2_h">Years of Surgical Experience</h2>
+    <p class="beat-stat-p" data-t="beat2_p">Trained at Tata Memorial Centre, Mumbai and Malabar Cancer Centre — India's leading oncology institutions.</p>
+  </div>
+
+  <!-- BEAT 3: 24 publications -->
+  <div class="beat" id="beat3">
+    <div class="big-num" id="bigNum3">24</div>
+    <h2 class="beat-stat-h" data-t="beat3_h">Peer-Reviewed Publications</h2>
+    <p class="beat-stat-p" data-t="beat3_p">Research focused on real-world surgical outcomes in Indian settings — 21+ citations.</p>
+  </div>
+
+  <!-- BEAT 4: Dr. Rigved reveal -->
+  <div class="beat" id="beat4">
+    <div class="beat4-doc">
+      <img src="doctor-photo.jpg" alt="Dr. Rigved Nittala"/>
+      <div><div class="beat4-doc-name">Dr. Rigved Nittala</div><div class="beat4-doc-role" data-t="beat4_role">MCh Surgical Oncology · Director of Oncology Services</div></div>
+    </div>
+    <h2 class="beat4-h">Dr. Rigved Nittala</h2>
+    <div class="beat4-actions">
+      <button class="btn btn-green btn-lg" onclick="openBook()">📅 Book Consultation</button>
+      <a href="about.html" class="btn btn-dark btn-lg">Learn About Dr. Rigved</a>
+    </div>
+  </div>
+
+  <!-- Progress dots -->
+  <div class="story-dots">
+    <div class="s-dot active"></div><div class="s-dot"></div>
+    <div class="s-dot"></div><div class="s-dot"></div>
+  </div>
+</div>
+</section>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-cards">
+    <div class="info-card grey reveal"><h4>An Evidence-Based Cancer Practice</h4><p>Every recommendation grounded in scientific data — clinical excellence with compassionate patient care.</p></div>
+    <div class="info-card green reveal d1"><h4>Treatment Near You</h4><p>Two clinic locations in Hyderabad — Medicover Hospitals (morning) and Begumpet (evening). Easy to reach.</p></div>
+    <div class="info-card navy reveal d2"><h4>Expert Care, One Surgeon</h4><p>Direct access to a fellowship-trained MCh surgical oncologist. No handoffs — one consistent point of contact.</p></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-card reveal">
+    <div><div class="stat-num" data-count="24" data-suffix="">24</div><div class="stat-label">Publications</div></div>
+    <div><div class="stat-num" data-count="15" data-suffix="+">15+</div><div class="stat-label">Years Experience</div></div>
+    <div><div class="stat-num" data-count="4000" data-suffix="+">4K+</div><div class="stat-label">Research Reads</div></div>
+    <div><div class="stat-num" data-count="21" data-suffix="">21</div><div class="stat-label">Citations</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-strip">
+  <div class="about-inner">
+    <div class="about-photo reveal"><img src="doctor-photo.jpg" alt="Dr. Rigved Nittala — Surgical Oncologist"/></div>
+    <div>
+      <div class="section-label reveal">About Dr. Rigved</div>
+      <h2 class="reveal d1">A surgeon trained at<br>India's finest institutions</h2>
+      <p class="reveal d2">MCh Surgical Oncologist with 15+ years of experience managing complex cancers — GI, Breast, Thoracic, Head &amp; Neck and Pediatric. Trained at <strong>Tata Memorial Centre, Mumbai</strong> and <strong>Malabar Cancer Centre, Thalassery</strong>.</p>
+      <p class="reveal d2">Currently serving as <strong>Director of Oncology Services at Medicover Hospitals</strong>, Financial District, Hyderabad.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px" class="reveal d3">
+        <span class="tag">MCh Surgical Oncology</span><span class="tag">Uniportal VATS</span>
+        <span class="tag">Minimally Invasive Surgery</span><span class="tag">Pediatric Oncology</span>
+      </div>
+      <div style="margin-top:26px" class="reveal d3"><a href="about.html" class="btn btn-outline">Read Full Profile →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="services">
+  <div class="section-inner">
+    <div class="section-label reveal">Specialisations</div>
+    <h2 class="reveal d1">Areas of expertise</h2>
+    <div class="svc-grid">
+      <div class="service-card reveal"><div class="svc-icon">🏥</div><div class="svc-title">GI &amp; HPB Cancer Surgery</div><p class="svc-desc">Oesophagectomy, gastrectomy, Whipple procedure and colorectal resections with minimally invasive techniques.</p></div>
+      <div class="service-card reveal d1"><div class="svc-icon">🫁</div><div class="svc-title">Thoracic Oncology</div><p class="svc-desc">Uniportal VATS — single-incision video-assisted thoracoscopic surgery for lung and thoracic malignancies.</p></div>
+      <div class="service-card reveal d2"><div class="svc-icon">🎀</div><div class="svc-title">Breast &amp; Thyroid Surgery</div><p class="svc-desc">Oncoplastic breast surgery, mastectomy, lymph node dissection and thyroid cancer management.</p></div>
+      <div class="service-card reveal"><div class="svc-icon">🧒</div><div class="svc-title">Pediatric Oncology</div><p class="svc-desc">Surgical management of childhood cancers — Wilms tumour, neuroblastoma, hepatoblastoma and sarcomas.</p></div>
+      <div class="service-card reveal d1"><div class="svc-icon">💬</div><div class="svc-title">Second Opinion Consultations</div><p class="svc-desc">Independent, affordable second opinions on cancer diagnosis and treatment plans — in-person and online.</p></div>
+      <div class="service-card reveal d2"><div class="svc-icon">🔬</div><div class="svc-title">Head &amp; Neck Oncology</div><p class="svc-desc">Oral cavity, tongue, jaw and thyroid surgeries with reconstructive techniques for optimal outcomes.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PILLARS -->
+<div class="pillars">
+  <div class="pillars-inner">
+    <div class="section-label reveal" style="color:rgba(255,255,255,.6)">Our Philosophy</div>
+    <h2 class="reveal d1" style="color:white">What guides every decision</h2>
+    <div class="pillars-grid">
+      <div class="pillar reveal"><div class="pillar-num">01</div><h4>Clarity Before Action</h4><p>Treatment decisions in cancer care must be informed and not rushed. Patients deserve full understanding before committing to any plan.</p></div>
+      <div class="pillar reveal d1"><div class="pillar-num">02</div><h4>Evidence Over Assumption</h4><p>Every recommendation is based on scientific data related to cancer care, cancer treatment, and innovative oncology solutions.</p></div>
+      <div class="pillar reveal d2"><div class="pillar-num">03</div><h4>Independence &amp; Integrity</h4><p>The advice provided is unbiased and free from commercial pressure, ensuring the best oncology solutions and cancer care options for each patient.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG -->
+<div class="blog-sec">
+  <div class="section-inner">
+    <div class="section-label reveal">From the Blog</div>
+    <h2 class="reveal d1">Cancer care, explained simply</h2>
+    <div class="blog-grid">
+      <a href="blog-oral-cancer.html" class="blog-card reveal">
+        <div class="blog-body"><div class="blog-cat">Oral Cancer · Q&amp;A</div><div class="blog-title">Understanding Oral Cavity Cancer</div><p class="blog-exc">What causes oral cancer in India, and why gutka and supari are more dangerous than most people realise.</p><div class="blog-ft"><span class="blog-meta">17 Apr 2026 · 8 min</span><span class="blog-read">Read →</span></div></div>
+        <div class="preview-pop"><div class="preview-pop-cat">Oral Cancer</div><div class="preview-pop-title">Understanding Oral Cavity Cancer</div><p class="preview-pop-exc">Anatomy, India-specific statistics, real risk factors — gutka, supari, khaini, bidi and HPV explained clearly.</p></div>
+      </a>
+      <a href="blog-colon-cancer.html" class="blog-card reveal d1">
+        <div class="blog-body"><div class="blog-cat">Colon Cancer</div><div class="blog-title">Colon Cancer in India: What Every Family Needs to Know</div><p class="blog-exc">India recorded over 64,000 new colorectal cancer cases in 2022. Detected early, it is almost always curable.</p><div class="blog-ft"><span class="blog-meta">24 Mar 2026 · 10 min</span><span class="blog-read">Read →</span></div></div>
+        <div class="preview-pop"><div class="preview-pop-cat">Colon Cancer</div><div class="preview-pop-title">Colon Cancer in India</div><p class="preview-pop-exc">Symptoms, FIT screening test, why Indians get it a decade younger than Western patients.</p></div>
+      </a>
+      <a href="blog-symptoms.html" class="blog-card reveal">
+        <div class="blog-body"><div class="blog-cat">Colon Cancer · Awareness</div><div class="blog-title">Be Aware of Symptoms for Best Results</div><p class="blog-exc">Warning signs, who should screen, lifestyle tips and survival rates — with infographic.</p><div class="blog-ft"><span class="blog-meta">29 Mar 2026 · 3 min</span><span class="blog-read">Read →</span></div></div>
+        <div class="preview-pop"><div class="preview-pop-cat">Awareness</div><div class="preview-pop-title">Be Aware of Symptoms</div><p class="preview-pop-exc">A quick visual infographic summarising warning signs every family should recognise.</p></div>
+      </a>
+      <a href="blog-treatment.html" class="blog-card reveal d1">
+        <div class="blog-body"><div class="blog-cat">Treatment</div><div class="blog-title">Understanding Your Cancer Treatment Options</div><p class="blog-exc">Surgery, chemotherapy, radiation, immunotherapy — the 7 factors to consider when choosing your plan.</p><div class="blog-ft"><span class="blog-meta">19 Feb 2026 · 9 min</span><span class="blog-read">Read →</span></div></div>
+        <div class="preview-pop"><div class="preview-pop-cat">Treatment</div><div class="preview-pop-title">Treatment Options Explained</div><p class="preview-pop-exc">Clear breakdown of every major treatment modality and how to choose between them.</p></div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:32px" class="reveal"><a href="blog.html" class="btn btn-outline">View All Articles →</a></div>
+  </div>
+</div>
+
+<!-- LOCATIONS -->
+<div class="location-sec">
+  <div class="loc-inner">
+    <div class="section-label reveal">Find Us</div>
+    <h2 class="reveal d1">Two clinic locations in Hyderabad</h2>
+    <div class="loc-grid">
+      <!-- Location 1: Medicover -->
+      <div class="loc-card reveal">
+        <div class="loc-card-map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.8!2d78.3335716!3d17.4128318!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb95006badfc35%3A0x31262c5c3a812822!2sMedicover%20Hospitals%20Financial%20District!5e0!3m2!1sen!2sin!4v1699000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" title="Medicover Hospitals"></iframe></div>
+        <div class="loc-card-info">
+          <div class="loc-card-badge">🏥 Main Clinic</div>
+          <h4>Medicover Hospitals</h4>
+          <div class="loc-row"><div class="loc-ico">📍</div><div><div class="loc-lbl">Address</div><div class="loc-val">C87P+494, Myscape Rd, Financial District, Nanakramguda, Hyderabad – 500032</div></div></div>
+          <div class="loc-row"><div class="loc-ico">🕐</div><div><div class="loc-lbl">Hours</div><div class="loc-val">Monday – Saturday, 9:00 AM – 4:00 PM</div></div></div>
+          <div class="loc-actions">
+            <a href="https://www.google.com/maps/place/Medicover+Hospitals+Financial+District+Hyderabad" target="_blank" class="btn btn-green" style="flex:1;justify-content:center">📍 Directions</a>
+            <a href="tel:+917266969555" class="btn btn-outline" style="flex:1;justify-content:center">📞 Call</a>
+          </div>
+        </div>
+      </div>
+      <!-- Location 2: Begumpet -->
+      <div class="loc-card reveal d1">
+        <div class="loc-card-map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.5!2d78.4744!3d17.4440!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9150feffffff%3A0x1!2sSecunderabad+Hospital+Begumpet!5e0!3m2!1sen!2sin!4v1699000000001!5m2!1sen!2sin" allowfullscreen="" loading="lazy" title="Secunderabad Hospital Begumpet"></iframe></div>
+        <div class="loc-card-info">
+          <div class="loc-card-badge">🌆 Evening Clinic</div>
+          <h4>Secunderabad Hospital, Begumpet</h4>
+          <div class="loc-row"><div class="loc-ico">📍</div><div><div class="loc-lbl">Address</div><div class="loc-val">62/B, 1-10-60/1, Chikoti Gardens, near IDFC Bank, Old Patigadda, Begumpet, Hyderabad – 500016</div></div></div>
+          <div class="loc-row"><div class="loc-ico">🕐</div><div><div class="loc-lbl">Hours</div><div class="loc-val">Monday, Wednesday, Friday — 5:00 PM to 8:00 PM (By Appointment)</div></div></div>
+          <div class="loc-actions">
+            <a href="https://www.google.com/maps/search/Secunderabad+Hospital+Begumpet+Hyderabad" target="_blank" class="btn btn-green" style="flex:1;justify-content:center">📍 Directions</a>
+            <a href="tel:+917266969555" class="btn btn-outline" style="flex:1;justify-content:center">📞 Call</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div style="max-width:700px;margin:0 auto">
+    <h2 class="reveal">You don't have to navigate <em>this alone</em></h2>
+    <p class="lead reveal d1">Making decisions about cancer care can feel overwhelming. Affordable, compassionate consultations and second opinions — with clarity and care.</p>
+    <div class="cta-btns reveal d2">
+      <button class="btn btn-white btn-lg" onclick="openBook()">📅 Book Consultation</button>
+      <a href="https://wa.me/917266969555" target="_blank" class="btn btn-lg" style="background:#25D366;color:white">💬 WhatsApp</a>
+      <a href="tel:+917266969555" class="btn btn-dark btn-lg">📞 Call Now</a>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="main-footer">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="footer-logo">Dr. Rigved Nittala</div>
+    <p class="footer-tag" data-t="footer_tagline">MCh Surgical Oncologist · Director of Oncology Services<br>Medicover Hospitals, Financial District, Hyderabad</p>
+    <div class="footer-grid">
+      <a href="tel:+917266969555">📞 +91 726 6969 555</a>
+      <a href="mailto:DrRigved@DrRigved.com">✉️ DrRigved@DrRigved.com</a>
+      <a href="https://wa.me/917266969555" target="_blank">💬 WhatsApp</a>
+      <a href="https://www.linkedin.com/in/drrigvednittala/" target="_blank">💼 LinkedIn</a>
+      <a href="https://www.researchgate.net/profile/Rigved-Nittala" target="_blank">🔬 ResearchGate</a>
+      <a href="https://www.x.com/RigvedN" target="_blank">𝕏 @RigvedN</a>
+    </div>
+    <div class="footer-nav">
+      <a href="index.html">Home</a><a href="about.html">About</a>
+      <a href="research.html">Research</a><a href="faq.html">FAQ</a>
+      <a href="blog.html">Blog</a><a href="gallery.html">Gallery</a>
+    </div>
+    <div class="footer-copy">© 2026 Dr. Rigved Nittala · All Rights Reserved · drrigved.com</div>
+  </div>
+</footer>
+<div class="float-btns">
+  <a href="https://wa.me/917266969555" class="float-wa" target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+  <button class="float-book" onclick="openBook()">📅 Book Appointment</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ── TRANSLATIONS ── */
+const TRANSLATIONS = {'en': {'nav_book': '📅 Book', 'hero_badge': 'Accepting Patients · Medicover Hospitals, Hyderabad', 'hero_h1_1': 'Complex Cancers', 'hero_h1_2': 'Need Simple Solutions', 'hero_desc': 'Get started on a path to health with a cancer consultation or explore second opinions on cancer care with Dr Rigved.', 'beat2_h': 'Years of Surgical Experience', 'beat2_p': "Trained at Tata Memorial Centre, Mumbai and Malabar Cancer Centre — India's leading oncology institutions.", 'beat3_h': 'Peer-Reviewed Publications', 'beat3_p': 'Research focused on real-world surgical outcomes in Indian settings — 21+ citations.', 'beat4_role': 'MCh Surgical Oncology · Director of Oncology Services', 'about_hero_p': 'Treatment decisions in cancer care must be informed and not rushed, and one should explore effective oncology solutions for optimal cancer treatment.', 'footer_tagline': 'MCh Surgical Oncologist · Director of Oncology Services\nMedicover Hospitals, Financial District, Hyderabad'}, 'te': {'nav_book': '📅 బుక్', 'hero_badge': 'రోగులను స్వీకరిస్తున్నారు · మెడికవర్ హాస్పిటల్స్, హైదరాబాద్', 'hero_h1_1': 'క్లిష్టమైన క్యాన్సర్లకు', 'hero_h1_2': 'సరళమైన పరిష్కారాలు', 'hero_desc': 'క్యాన్సర్ సంప్రదింపు ద్వారా ఆరోగ్య మార్గంలో ప్రారంభించండి లేదా డాక్టర్ రిగ్వేడ్ తో రెండవ అభిప్రాయాలు అన్వేషించండి.', 'beat2_h': 'సంవత్సరాల శస్త్రచికిత్స అనుభవం', 'beat2_p': 'టాటా మెమోరియల్ సెంటర్, ముంబై మరియు మలబార్ క్యాన్సర్ సెంటర్\u200cలో శిక్షణ పొందారు.', 'beat3_h': 'పీర్-రివ్యూడ్ పబ్లికేషన్లు', 'beat3_p': 'భారతీయ వాస్తవ-ప్రపంచ శస్త్రచికిత్స ఫలితాలపై పరిశోధన — 21+ సైటేషన్లు.', 'beat4_role': 'MCh సర్జికల్ ఆంకాలజీ · ఆంకాలజీ సేవల డైరెక్టర్', 'about_hero_p': 'క్యాన్సర్ చికిత్సలో నిర్ణయాలు సమాచారంతో మరియు తొందరపాటు లేకుండా తీసుకోవాలి.', 'footer_tagline': 'MCh సర్జికల్ ఆంకాలజిస్ట్ · ఆంకాలజీ సేవల డైరెక్టర్\nమెడికవర్ హాస్పిటల్స్, ఫైనాన్షియల్ డిస్ట్రిక్ట్, హైదరాబాద్'}, 'hi': {'nav_book': '📅 बुक', 'hero_badge': 'मरीज स्वीकार हो रहे हैं · मेडीकवर हॉस्पिटल्स, हैदराबाद', 'hero_h1_1': 'जटिल कैंसर के लिए', 'hero_h1_2': 'सरल समाधान', 'hero_desc': 'कैंसर परामर्श के साथ स्वास्थ्य की राह शुरू करें या डॉ. रिग्वेड के साथ दूसरी राय लें।', 'beat2_h': 'वर्षों का शल्य चिकित्सा अनुभव', 'beat2_p': 'टाटा मेमोरियल सेंटर, मुंबई और मलाबार कैंसर सेंटर में प्रशिक्षित।', 'beat3_h': 'पीयर-रिव्यूड प्रकाशन', 'beat3_p': 'भारतीय सेटिंग्स में वास्तविक शल्य परिणामों पर अनुसंधान — 21+ उद्धरण।', 'beat4_role': 'MCh सर्जिकल ऑन्कोलॉजी · ऑन्कोलॉजी सेवाओं के निदेशक', 'about_hero_p': 'कैंसर देखभाल में उपचार के निर्णय सूचित होने चाहिए और जल्दबाजी में नहीं।', 'footer_tagline': 'MCh सर्जिकल ऑन्कोलॉजिस्ट · ऑन्कोलॉजी सेवाओं के निदेशक\nमेडीकवर हॉस्पिटल्स, फाइनेंशियल डिस्ट्रिक्ट, हैदराबाद'}};
+let currentLang = 'en';
+function setLang(lang, label) {
+  currentLang = lang;
+  document.getElementById('langLabel').textContent = label;
+  const t = TRANSLATIONS[lang];
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const key = el.dataset.t;
+    if (t[key] !== undefined) {
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = t[key];
+      else el.innerHTML = t[key].replace('\n','<br>');
+    }
+  });
+  document.querySelectorAll('.lang-opt').forEach(o => o.classList.toggle('active', o.dataset.lang === lang));
+  document.getElementById('langMenu').classList.remove('open');
+}
+function toggleLang() { document.getElementById('langMenu').classList.toggle('open'); }
+document.addEventListener('click', e => {
+  if (!e.target.closest('.lang-wrap')) document.getElementById('langMenu').classList.remove('open');
+});
+
+/* ── SIDEBAR ── */
+function openSidebar() { document.getElementById('sidebar').classList.add('open'); document.getElementById('sidebarOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('open'); document.body.style.overflow=''; }
+
+/* ── PANEL ── */
+function openBook() { document.getElementById('bookPanel').classList.add('open'); document.getElementById('panelOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closePanel() { document.getElementById('bookPanel').classList.remove('open'); document.getElementById('panelOverlay').classList.remove('open'); document.body.style.overflow=''; }
+function sendBook() {
+  const name=document.getElementById('bname').value.trim(), email=document.getElementById('bemail').value.trim();
+  const phone=document.getElementById('bphone').value.trim(), type=document.getElementById('btype').value;
+  const msg=document.getElementById('bmsg').value.trim();
+  if(!name||!email){alert('Please fill in your name and email.');return;}
+  const sub=encodeURIComponent('Consultation Request — '+(type||'General')+' — '+name);
+  const body=encodeURIComponent('Name: '+name+'\nPhone: '+(phone||'Not provided')+'\nEmail: '+email+'\nType: '+(type||'General')+'\n\nMessage:\n'+(msg||'—'));
+  window.location.href='mailto:DrRigved@DrRigved.com?subject='+sub+'&body='+body;
+}
+
+/* ── NAV SCROLL SHADOW ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ── CUSTOM CURSOR ── */
+(function(){
+  if (!window.matchMedia('(min-width:1024px)').matches) return;
+  const dot = document.querySelector('.c-dot'), ring = document.querySelector('.c-ring');
+  if (!dot || !ring) return;
+  let mx=innerWidth/2, my=innerHeight/2, rx=mx, ry=my;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+  document.addEventListener('mouseleave', () => { dot.classList.add('hide'); ring.classList.add('hide'); });
+  document.addEventListener('mouseenter', () => { dot.classList.remove('hide'); ring.classList.remove('hide'); });
+  document.querySelectorAll('a,button,.btn,.s-link,.blog-card,.service-card,.pastel-card').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+  });
+  function tick() { rx+=(mx-rx)*.15; ry+=(my-ry)*.15; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(tick); }
+  tick();
+})();
+
+/* ── GSAP REVEALS ── */
+if (window.gsap) {
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll('.reveal').forEach(el => {
+    gsap.fromTo(el, {opacity:0,y:32}, {opacity:1,y:0,duration:.85,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none none'}
+    });
+  });
+}
+
+/* ── PWA ── */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+
+/* ── STORY HERO ENGINE ── */
+(function(){
+  if (!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const stage = document.getElementById('storyStage');
+  const bright = document.getElementById('spotBright');
+  const orb = document.getElementById('glowOrb');
+  const pinBg = document.getElementById('pinBg');
+  const dots = document.querySelectorAll('.s-dot');
+  const beats = ['beat1','beat2','beat3','beat4'];
+  const isTouch = window.matchMedia('(hover:none)').matches;
+
+  // SPOTLIGHT cursor follow
+  let mx = innerWidth/2, my = innerHeight*0.42, cx = mx, cy = my;
+  let spotOn = true, autoA = 0;
+  stage.addEventListener('mousemove', e => {
+    if (!spotOn) return;
+    const r = stage.getBoundingClientRect();
+    mx = e.clientX - r.left; my = e.clientY - r.top;
+  });
+  (function spotLoop(){
+    if (spotOn) {
+      if (isTouch) { autoA+=.005; const r=stage.getBoundingClientRect(); mx=r.width/2+Math.cos(autoA)*r.width*.22; my=r.height*.42+Math.sin(autoA*1.3)*r.height*.15; }
+      cx+=(mx-cx)*.1; cy+=(my-cy)*.1;
+      bright.style.setProperty('--mx', cx+'px'); bright.style.setProperty('--my', cy+'px');
+      const sr=stage.getBoundingClientRect(); orb.style.left=(sr.left+cx)+'px'; orb.style.top=(sr.top+cy)+'px'; orb.style.opacity='1';
+    } else { orb.style.opacity='0'; }
+    requestAnimationFrame(spotLoop);
+  })();
+
+  // Beat entrance for beat1
+  const tl1 = gsap.timeline({delay:.3});
+  tl1.fromTo('.beat-badge',{opacity:0,y:16},{opacity:1,y:0,duration:.7,ease:'power3.out'},0)
+     .fromTo('#beat1 .l span',{y:'110%',opacity:0},{y:'0%',opacity:1,duration:.9,ease:'power4.out',stagger:.12},.1)
+     .fromTo('.beat-desc',{opacity:0,y:14},{opacity:1,y:0,duration:.7,ease:'power3.out'},.45)
+     .fromTo('.scroll-hint',{opacity:0},{opacity:1,duration:.6},.75);
+
+  // SCROLL-DRIVEN PIN
+  let counted2=false, counted3=false;
+  function countUp(el, target, suffix, decimals){
+    const obj={v:0};
+    gsap.to(obj,{v:target, duration:1.2, ease:'power2.out',
+      onUpdate(){ el.textContent = (decimals ? (obj.v/1000).toFixed(1)+'K' : Math.round(obj.v)) + suffix; }
+    });
+  }
+
+  const master = gsap.timeline({
+    scrollTrigger:{
+      trigger:'.story-hero', start:'top top', end:'bottom top', scrub:.6,
+      onUpdate(self){
+        const p = self.progress;
+        // Spotlight fades as we leave beat1
+        spotOn = p < 0.25;
+        bright.style.opacity = Math.max(0, 1-p/0.22);
+        // Background glow grows
+        const sc = Math.min(1, Math.max(0,(p-0.2)/0.8));
+        pinBg.style.transform = `translate(-50%,-50%) scale(${sc})`;
+        // Progress dots
+        const idx = p < 0.26 ? 0 : p < 0.58 ? 1 : p < 0.88 ? 2 : 3;
+        dots.forEach((d,i)=>d.classList.toggle('active',i===idx));
+        // Count-ups
+        if (p > 0.3 && !counted2){ counted2=true; countUp(document.getElementById('bigNum2'),15,'+',false); }
+        if (p > 0.65 && !counted3){ counted3=true; countUp(document.getElementById('bigNum3'),24,'',false); }
+      }
+    }
+  });
+  // Beat transitions
+  master.to('#beat1',{opacity:0,y:-50,duration:.5},0.2)
+        .to('#beat2',{opacity:1,duration:.5},0.28)
+        .to('#beat2',{opacity:0,y:-50,duration:.5},0.58)
+        .to('#beat3',{opacity:1,duration:.5},0.64)
+        .to('#beat3',{opacity:0,y:-50,duration:.5},0.88)
+        .to('#beat4',{opacity:1,duration:.5},0.94);
+
+  // Parallax icons during hero
+  gsap.to('#bgIcons',{y:90,ease:'none',scrollTrigger:{trigger:'.story-hero',start:'top top',end:'bottom top',scrub:true}});
+
+  // Magnetic buttons
+  if (!isTouch) {
+    document.querySelectorAll('.btn').forEach(btn=>{
+      btn.addEventListener('mousemove',e=>{
+        const r=btn.getBoundingClientRect();
+        gsap.to(btn,{x:(e.clientX-r.left-r.width/2)*.22,y:(e.clientY-r.top-r.height/2)*.35,duration:.3,ease:'power2.out'});
+      });
+      btn.addEventListener('mouseleave',()=>gsap.to(btn,{x:0,y:0,duration:.5,ease:'elastic.out(1,.4)'}));
+    });
+    // Card tilt
+    document.querySelectorAll('.service-card,.pillar,.blog-card,.info-card').forEach(card=>{
+      card.addEventListener('mousemove',e=>{
+        const r=card.getBoundingClientRect();
+        const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+        gsap.to(card,{rotateX:py*-7,rotateY:px*7,duration:.4,ease:'power2.out',transformPerspective:700,transformOrigin:'center'});
+      });
+      card.addEventListener('mouseleave',()=>gsap.to(card,{rotateX:0,rotateY:0,duration:.6,ease:'power3.out'}));
+    });
+  }
+
+  // Stat count-up on scroll (for stats-card section below hero)
+  document.querySelectorAll('.stat-num[data-count]').forEach(el=>{
+    const target=parseFloat(el.dataset.count), suffix=el.dataset.suffix||'';
+    const is4k = target>100;
+    ScrollTrigger.create({trigger:el,start:'top 90%',once:true,
+      onEnter(){ countUp(el,target,suffix,is4k); }
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
